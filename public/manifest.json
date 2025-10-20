@@ -1,0 +1,12 @@
+{
+  "name": "ChargePulse",
+  "short_name": "ChargePulse",
+  "description": "Cobros de Meta en tiempo real — Tech y precisión.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0F1C",
+  "theme_color": "#007BFF",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "48x48 64x64", "type": "image/x-icon" }
+  ]
+}
