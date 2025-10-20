@@ -1,0 +1,25 @@
+import { initializeApp, getApps } from "firebase/app";
+import { getMessaging, isSupported } from "firebase/messaging";
+
+// Leemos desde env
+const cfg = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+};
+
+// Si faltan claves, no inicializamos (evita el crash en dev)
+const hasAll =
+  !!cfg.apiKey && !!cfg.authDomain && !!cfg.projectId &&
+  !!cfg.storageBucket && !!cfg.messagingSenderId && !!cfg.appId;
+
+export const app = hasAll
+  ? (getApps().length ? getApps()[0] : initializeApp(cfg as Required<typeof cfg>))
+  : null;
+
+export const messagingPromise = hasAll
+  ? isSupported().then(ok => ok && app ? getMessaging(app) : null)
+  : Promise.resolve(null);

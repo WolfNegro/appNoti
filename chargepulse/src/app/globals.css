@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:#0A0F1C;        /* fondo principal */
+  --elev:#0F172A;      /* superficie tarjetas */
+  --line:#1E293B;      /* bordes y divisores */
+  --text:#DDE3F0;      /* texto principal */
+  --muted:#9AA7B8;     /* texto secundario */
+  --brand:#007BFF;     /* acento */
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  @apply bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--brand)]/30;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* Layout helpers */
+.container-max { @apply max-w-[1120px] mx-auto px-4 sm:px-6; }
+.section      { @apply card p-4 sm:p-6; }
+.card         { @apply rounded-2xl shadow-soft border border-[var(--line)] bg-[var(--elev)]; }
+.divider      { @apply border-t border-[var(--line)]; }
+
+/* Tipografía */
+.h1 { @apply text-xl sm:text-2xl font-display font-semibold; }
+.h2 { @apply text-base sm:text-lg font-display font-semibold; }
+.kpi-title { @apply text-xs uppercase tracking-wide text-[var(--muted)]; }
+.kpi-value { @apply text-2xl sm:text-3xl font-semibold; }
+
+/* Botones */
+.btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl transition border border-[var(--line)] bg-transparent; }
+.btn:hover { @apply border-[var(--brand)]/70; }
+.btn-primary { @apply bg-[var(--brand)] text-white border-transparent; }
+.btn-primary:hover { @apply opacity-90; }
+.badge { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border border-[var(--line)] text-[var(--muted)]; }
